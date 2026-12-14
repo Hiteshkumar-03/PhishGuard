@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Scan Result - PhishGuard</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Scan Result</h1>
+        <h3 id="url"></h3>
+        <h2 id="result"></h2>
+        <h3>Analysis Details</h3>
+        <ul id="reasons"></ul>
+
+        <a href="index.html">Scan Another URL</a>
+        <a href="history.html">View Scan History</a>
+    </div>
+
+    <script>
+        const scan = JSON.parse(localStorage.getItem("latestScan"));
+
+        if (scan) {
+            document.getElementById("url").textContent = scan.url;
+            document.getElementById("result").textContent = scan.result;
+
+            scan.reasons.forEach(reason => {
+                const li = document.createElement("li");
+                li.textContent = reason;
+                document.getElementById("reasons").appendChild(li);
+            });
+
+            if (scan.reasons.length === 0) {
+                document.getElementById("reasons").textContent =
+                    "No suspicious characteristics detected by the basic rules.";
+            }
+        } else {
+            document.getElementById("result").textContent = "No scan available.";
+        }
+    </script>
+</body>
+</html>
