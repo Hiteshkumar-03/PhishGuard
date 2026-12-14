@@ -1,5 +1,6 @@
 # PhishGuard – Phishing URL Detection and Analysis Web Application
 
+
 ## 1. Introduction
 PhishGuard is a web-based phishing URL detection prototype designed to identify potentially suspicious and phishing-related website URLs. It helps users analyse website links before visiting them.
 
@@ -28,6 +29,7 @@ The application uses predefined URL analysis rules to classify submitted URLs in
 
 ## 5. Project Structure
 
+```text
 PhishGuard/
 │
 ├── README.md
